@@ -1,0 +1,15 @@
+#!/bin/bash
+echo "========================================="
+echo "   Starting Ads Management Portal"
+echo "========================================="
+echo ""
+echo "Launching Backend and Frontend..."
+
+if [[ "$OSTYPE" == "msys" || "$OSTYPE" == "cygwin" ]]; then
+    cmd.exe /c start "Ads Portal Backend" cmd /k "cd /d \"%CD%\\backend\" && npm run dev"
+    cmd.exe /c start "Ads Portal Frontend" cmd /k "cd /d \"%CD%\\frontend\" && npm run dev"
+else
+    (cd backend && npm run dev) &
+    (cd frontend && npm run dev) &
+    wait
+fi

@@ -1,122 +1,222 @@
-# 🚀 AdsPortal Enterprise — Multi-Platform Ads Management Portal
+<div align="center">
 
-> A high-performance, enterprise-grade multi-platform ad campaign management portal for **Meta (Facebook/Instagram)**, **Google Ads**, and **TikTok Ads**. Built with **Next.js 14**, **TypeScript**, **Express**, **Prisma ORM**, **PostgreSQL**, **BullMQ**, and **AES-256-GCM Encryption**.
+  # ⚡ AdsPortal Enterprise
+  ### Next-Generation Multi-Platform Advertising Management Infrastructure
 
----
+  [![Next.js](https://img.shields.io/badge/Next.js_14-black?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
+  [![TypeScript](https://img.shields.io/badge/TypeScript_5.5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+  [![Express.js](https://img.shields.io/badge/Express_4.19-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
+  [![Prisma](https://img.shields.io/badge/Prisma_ORM-2D3748?style=for-the-badge&logo=prisma&logoColor=white)](https://www.prisma.io/)
+  [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+  [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_3.4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+  [![License](https://img.shields.io/badge/License-MIT-green.style=for-the-badge)](LICENSE)
 
-## 🌟 Key Features
+  <p align="center">
+    <b>A unified multi-channel advertising engine that standardizes, normalizes, and dispatches campaigns across Meta (Facebook & Instagram), Google Ads, and TikTok Ads through a single canonical API adapter layer.</b>
+  </p>
 
-- 🎯 **Unified Campaign Creator**: Launch campaigns simultaneously across Meta, Google, and TikTok with standard canonical payloads.
-- 🔐 **OAuth 2.0 & AES-256 Token Encryption**: Secure client access tokens stored in PostgreSQL with military-grade AES-256-GCM encryption.
-- ⚡ **Automated Rules & ROAS Engine**: Define automated rules to auto-pause low-performing ads (e.g. CPC > $5.00) or boost high-performing campaigns (e.g. ROAS > 4.0x).
-- 📊 **Bulk CSV Importer & BullMQ Worker Queue**: Upload multi-campaign CSV spreadsheets and process async launches cleanly with distributed Redis background queues.
-- ✨ **AI Creative Copywriter**: Integrated AI helper to generate high-converting ad headlines and body text.
-- 📱 **Fully Responsive Modern UI**: Sleek dark/light dynamic glassmorphism UI optimized for mobile, tablet, and desktop views.
-- ⚡ **1-Click Local Runner**: Instant start with `run` script launching both Backend & Frontend concurrently.
-
----
-
-## 🛠️ Tech Stack
-
-### **Frontend**
-- **Framework**: Next.js 14 (App Router)
-- **UI Library**: React 18, Tailwind CSS, Lucide Icons
-- **Language**: TypeScript
-
-### **Backend**
-- **Framework**: Node.js & Express.js
-- **Database ORM**: Prisma ORM with PostgreSQL
-- **Queue System**: BullMQ & Redis
-- **Security**: AES-256-GCM Encryption, JWT Authentication
-- **Adapters**: Modular Canonical Platform Adapters (Meta Graph API, Google Ads API v16, TikTok Business API)
+</div>
 
 ---
 
-## 📁 Project Architecture
+## 📌 Table of Contents
+- [Executive Overview](#-executive-overview)
+- [System Architecture](#-system-architecture)
+- [Core Feature Specs](#-core-feature-specs)
+- [API Reference & Endpoints](#-api-reference--endpoints)
+- [Security & Encryption Architecture](#-security--encryption-architecture)
+- [Tech Stack & Dependencies](#-tech-stack--dependencies)
+- [Installation & Local Setup](#-installation--local-setup)
+- [Cloud Deployment Guide](#-cloud-deployment-guide)
+- [License & Support](#-license--support)
+
+---
+
+## 📊 Executive Overview
+
+**AdsPortal Enterprise** solves the fragmentations inherent in running advertising campaigns across disparate platforms. Marketers and agency operators typically face conflicting campaign structures, varying API specs, and token management complexities.
+
+AdsPortal solves this by providing:
+1. **Canonical Schema Normalization**: Converts a single intuitive UI form or CSV batch into native Meta Graph API, Google Ads v16 API, and TikTok Business API payloads simultaneously.
+2. **Automated Algorithmic Rules**: Continuously evaluates ROAS and CPC bounds to auto-pause failing ad sets or scale daily budgets on high-converting campaigns.
+3. **AES-256 Encrypted OAuth Vault**: Ensures zero plaintext storage of client OAuth access tokens or refresh credentials.
+
+---
+
+## 🏗️ System Architecture
 
 ```
-Ads-Management-Portal/
-├── frontend/                 # Next.js 14 Web Application
-│   ├── src/
-│   │   ├── app/              # Next.js Pages & Layouts
-│   │   └── components/       # UI Components (CSV Importer, Preview, Modals)
-│   ├── next.config.js        # API Proxy & Rewrites Configuration
-│   └── package.json
-├── backend/                  # Express REST API Server
-│   ├── src/
-│   │   ├── adapters/         # Meta, Google & TikTok API Canonical Adapters
-│   │   ├── services/         # Rules Engine, BullMQ Queue, AI & Crypto Services
-│   │   └── server.ts         # Express Application Entry Point
-│   ├── prisma/               # PostgreSQL Database Schema & Migrations
-│   └── package.json
-├── run.bat                   # Windows Command Prompt 1-Click Launcher
-├── run.ps1                   # PowerShell 1-Click Launcher
-├── run                       # Linux / Git Bash 1-Click Launcher
-└── README.md
+                                    +-----------------------------------+
+                                    |     Client Web Application        |
+                                    | (Next.js 14 + Tailwind + React)   |
+                                    +-----------------+-----------------+
+                                                      |
+                                                      v
+                                    +-----------------------------------+
+                                    |     Next.js Proxy & API Gateway   |
+                                    +-----------------+-----------------+
+                                                      |
+                                                      v
+                                    +-----------------------------------+
+                                    |   Express Core Backend Server     |
+                                    +--------+-----------------+--------+
+                                             |                 |
+                   +-------------------------+                 +-------------------------+
+                   |                                                                     |
+                   v                                                                     v
+    +------------------------------+                                      +------------------------------+
+    |  BullMQ Worker Queue Engine  |                                      |   Automated Rules Engine     |
+    | (Async Batch & CSV Imports)  |                                      | (ROAS & Cost Optimizer AST)  |
+    +--------------+---------------+                                      +--------------+---------------+
+                   |                                                                     |
+                   +---------------------------------+-----------------------------------+
+                                                     |
+                                                     v
+                                  +-------------------------------------+
+                                  |    Canonical Adapter Abstraction    |
+                                  +----+---------------+-----------+----+
+                                       |               |           |
+                     +-----------------+               |           +-----------------+
+                     v                                 v                             v
+           +-------------------+             +-------------------+         +-------------------+
+           |  Meta Ads Adapter |             | Google Ads API    |         | TikTok Ads API    |
+           |  (Graph API v19)  |             | (Ads REST/gRPC)   |         | (Marketing API)   |
+           +-------------------+             +-------------------+         +-------------------+
 ```
 
 ---
 
-## 🚀 Quick Start Guide (Local Development)
+## 🔥 Core Feature Specs
 
-### 1. Clone the Repository
+### 1. Unified Canonical Adapter Abstraction
+Write ad copy once. The Canonical Factory (`CanonicalAdapterFactory`) translates abstract fields into platform-specific structures:
+- **Meta (Facebook/Instagram)**: Map objectives to `OUTREACH`, `TRAFFIC`, `CONVERSIONS`, handling AdSets, Targeting Specs, and Creatives.
+- **Google Ads**: Formats Search/Display payloads, keyword targeting vectors, and ad group asset structures.
+- **TikTok Business**: Formats Spark Ads, Video In-Feed Ad structures, and placement specifications.
+
+### 2. AES-256-GCM Token Encryption Vault
+Client OAuth tokens are encrypted before entering database storage:
+- **Cipher**: `AES-256-GCM` with dynamic Initialization Vectors (IV) and authentication tags.
+- **Key Storage**: Secure server environment variables (`AES_ENCRYPTION_KEY`).
+
+### 3. BullMQ Distributed Queue Processor
+Handles high-throughput batch uploads (1,000+ campaigns via CSV):
+- Retries with exponential backoff on platform rate limits (HTTP 429).
+- Sandboxed job isolation powered by Redis.
+
+### 4. Automated ROAS & Cost Optimization Engine
+Rules execute in real-time or scheduled crons:
+- **`CPC_GREATER_THAN`**: Automatically pauses ad sets exceeding target Cost-Per-Click limits.
+- **`ROAS_GREATER_THAN`**: Automatically increases daily budget by configurable percentages when return on ad spend targets are met.
+
+---
+
+## 📡 API Reference & Endpoints
+
+| Method | Endpoint | Description | Payload Example |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/campaigns/dispatch` | Dispatch single campaign to selected platforms | `{ name, budget, platforms: ["META","GOOGLE"] }` |
+| `POST` | `/api/bulk/import` | Trigger async BullMQ CSV batch creation | FormData with CSV File |
+| `POST` | `/api/rules/execute` | Run automated ROAS & CPC rule evaluations | `{ ruleId: "rule_101" }` |
+| `POST` | `/api/accounts/connect` | Perform OAuth 2.0 PKCE token encryption & save | `{ platform: "META", authCode: "..." }` |
+| `GET` | `/api/analytics/metrics` | Retrieve aggregated multi-channel metrics | N/A |
+
+---
+
+## 🔒 Security & Encryption Architecture
+
+```ts
+// Example: AES-256-GCM Token Encryption Logic
+import crypto from 'crypto';
+
+export function encryptToken(token: string, secretKeyHex: string): string {
+  const iv = crypto.randomBytes(16);
+  const cipher = crypto.createCipheriv('aes-256-gcm', Buffer.from(secretKeyHex, 'hex'), iv);
+  let encrypted = cipher.update(token, 'utf8', 'hex');
+  encrypted += cipher.final('hex');
+  const authTag = cipher.getAuthTag().toString('hex');
+  return `${iv.toString('hex')}:${authTag}:${encrypted}`;
+}
+```
+
+---
+
+## 💻 Tech Stack & Dependencies
+
+| Layer | Component | Specification |
+| :--- | :--- | :--- |
+| **Frontend Framework** | Next.js 14 | App Router, Server Components & Client Hydration |
+| **Styling & UI** | Tailwind CSS 3.4 | Custom CSS Grid, HSL tokens, Micro-animations |
+| **Icons** | Lucide React | Modern vector icon set |
+| **Backend Runtime** | Node.js v20+ | Express.js REST Framework |
+| **Database ORM** | Prisma ORM 5.19 | PostgreSQL Schema, Migrations & Type Safety |
+| **Async Queues** | BullMQ & Redis | Distributed Job Processing |
+| **HTTP Client** | Axios 1.7 | Retries & Interceptors |
+
+---
+
+## ⚡ Installation & Local Setup
+
+### Prerequisites
+- Node.js `v18.0.0` or higher
+- npm `v9.0.0` or higher
+- PostgreSQL Database instance
+
+### Step 1: Clone Repository
 ```bash
 git clone https://github.com/httpsasad/Ads-Management-Portal.git
 cd Ads-Management-Portal
 ```
 
-### 2. Install Dependencies
+### Step 2: Install Dependencies
 ```bash
-# Install Backend Dependencies
+# Backend Setup
 cd backend
 npm install
 
-# Install Frontend Dependencies
+# Frontend Setup
 cd ../frontend
 npm install
 cd ..
 ```
 
-### 3. Environment Variables Setup
-Copy `.env.example` in `backend/` and configure your credentials:
+### Step 3: Configure Environment Variables
+Create `.env` inside `backend/`:
 ```env
 PORT=5000
-DATABASE_URL="postgresql://user:password@localhost:5432/ads_portal?schema=public"
-JWT_SECRET="your_jwt_secret_key"
-AES_ENCRYPTION_KEY="32_byte_hex_encryption_key"
+DATABASE_URL="postgresql://postgres:password@localhost:5432/ads_portal?schema=public"
+JWT_SECRET="a_very_secure_jwt_secret_key_2026"
+AES_ENCRYPTION_KEY="0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
 REDIS_URL="redis://localhost:6379"
 ```
 
-### 4. Run the Application
-Simply run the launcher script from the root folder:
-
-**Command Prompt / PowerShell:**
+### Step 4: Run Application
+Execute the 1-click launcher script:
 ```powershell
 .\run
 ```
-*(Starts both Backend on port 5000 and Frontend on port 3000 in separate windows)*
+- **Frontend App**: `http://localhost:3000`
+- **Backend API**: `http://localhost:5000`
 
 ---
 
-## ☁️ Deployment Instructions
+## ☁️ Cloud Deployment Guide
 
-### 🌐 Frontend (Vercel)
-1. Import the repository on [Vercel](https://vercel.com).
+### Vercel (Frontend)
+1. Import repository on [Vercel](https://vercel.com).
 2. Set **Root Directory** to `frontend`.
-3. Add Environment Variable:
-   - `NEXT_PUBLIC_API_URL` = `https://your-backend-api.onrender.com`
-4. Click **Deploy**.
+3. Configure `NEXT_PUBLIC_API_URL` environment variable.
+4. Deploy.
 
-### ⚙️ Backend API (Render / Railway)
-1. Create a new Web Service on [Render](https://render.com).
+### Render / Railway (Backend API)
+1. Create a Web Service on [Render](https://render.com).
 2. Set **Root Directory** to `backend`.
-3. Set **Build Command**: `npm install && npm run build`
-4. Set **Start Command**: `npm start`
-5. Add Environment Variables (`DATABASE_URL`, `PORT`, `JWT_SECRET`).
-6. Click **Deploy**.
+3. **Build Command**: `npm install && npm run build`
+4. **Start Command**: `npm start`
+5. Configure Environment Variables (`DATABASE_URL`, `JWT_SECRET`, `AES_ENCRYPTION_KEY`).
 
 ---
 
-## 🛡️ License
-
-This project is open-source and available under the [MIT License](LICENSE).
+<div align="center">
+  <b>Built with ❤️ for High-Growth Performance Marketing Teams</b>
+</div>

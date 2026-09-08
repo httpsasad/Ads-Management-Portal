@@ -15,7 +15,19 @@
     <b>A unified multi-channel advertising engine that standardizes, normalizes, and dispatches campaigns across Meta (Facebook & Instagram), Google Ads, and TikTok Ads through a single canonical API adapter layer.</b>
   </p>
 
+  <p align="center">
+    👨‍💻 <b>Lead Developer:</b> <a href="https://github.com/httpsasad"><b>Muhammad Asad Akram</b></a>
+  </p>
+
 </div>
+
+---
+
+## 👨‍💻 Developer Profile
+
+**Lead Architect & Developer:** **Muhammad Asad Akram**
+- 🐙 **GitHub**: [@httpsasad](https://github.com/httpsasad)
+- 🚀 **Project Repository**: [Ads-Management-Portal](https://github.com/httpsasad/Ads-Management-Portal)
 
 ---
 
@@ -28,7 +40,7 @@
 - [Tech Stack & Dependencies](#-tech-stack--dependencies)
 - [Installation & Local Setup](#-installation--local-setup)
 - [Cloud Deployment Guide](#-cloud-deployment-guide)
-- [License & Support](#-license--support)
+- [Developer & License](#-developer--license)
 
 ---
 
@@ -217,6 +229,8 @@ Execute the 1-click launcher script:
 
 ---
 
-<div align="center">
-  <b>Built with ❤️ for High-Growth Performance Marketing Teams</b>
-</div>
+## 👨‍💻 Developer & License
+
+Architected and Developed by **[Muhammad Asad Akram](https.github.com/httpsasad)**.
+
+Licensed under the [MIT License](LICENSE).

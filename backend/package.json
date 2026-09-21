@@ -2,9 +2,10 @@
   "name": "ads-portal-backend",
   "version": "1.0.0",
   "description": "Multi-Platform Ads Management Portal Backend API",
+  "type": "module",
   "main": "dist/server.js",
   "scripts": {
-    "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
+    "dev": "tsc && node dist/server.js",
     "build": "npx prisma generate && tsc",
     "start": "node dist/server.js",
     "prisma:generate": "prisma generate",

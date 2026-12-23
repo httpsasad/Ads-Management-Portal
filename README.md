@@ -153,6 +153,15 @@ export function encryptToken(token: string, secretKeyHex: string): string {
 
 ---
 
+## Screenshots
+
+> Frontend UI running locally with demo data (backend/PostgreSQL not connected).
+
+![Analytics dashboard with demo campaign metrics](screenshots/01-dashboard.png)
+![Unified campaign creator with live ad preview](screenshots/02-campaign-creator.png)
+![Bulk CSV importer and BullMQ queue status](screenshots/03-bulk-csv-queue.png)
+![Automated rules engine and ROAS optimizer](screenshots/04-automated-rules.png)
+
 ## 💻 Tech Stack & Dependencies
 
 | Layer | Component | Specification |
